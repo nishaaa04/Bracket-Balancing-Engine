@@ -7,34 +7,23 @@
     <title>Animated PDA Stack</title>
     <link rel="stylesheet" href="demo.css">
 </head>
+
 <body>
     <div class="container">
+
         <h1>Animated PDA Stack</h1>
         <p>Watch PUSH and POP operations come alive!</p>
 
+        <!-- Expression Input -->
         <div class="input-section">
             <input type="text" id="expression"
                    value="{[a+b]*(c-d)}"
                    placeholder="Enter expression">
+
             <button id="startBtn">Start Simulation</button>
         </div>
 
-        
-<div class="character-display">
-    Current Character: <span id="currentChar">—</span>
-    <span id="ignoreIndicator"></span>
-</div>
-
-
-        <div class="stack-panel">
-            <h2>PDA Stack</h2>
-            <div id="stackArea">
-                <span class="empty">Stack is empty</span>
-            </div>
-        </div>
-
-        <div id="operation">Waiting to start...</div>
-
+        <!-- Navigation Controls -->
         <div class="controls">
             <button id="prevBtn" disabled>⏮ Previous</button>
             <button id="nextBtn" disabled>Next ⏭</button>
@@ -42,7 +31,28 @@
             <button id="resetBtn">↻ Reset</button>
         </div>
 
+        <!-- Current Character -->
+        <div class="character-display">
+            Current Character:
+            <span id="currentChar">—</span>
+            <span id="ignoreIndicator"></span>
+        </div>
+
+        <!-- PDA Stack Visualization -->
+        <div class="stack-panel">
+            <h2>PDA Stack</h2>
+
+            <div id="stackArea">
+                <span class="empty">Stack is empty</span>
+            </div>
+        </div>
+
+        <!-- Operation Information -->
+        <div id="operation">Waiting to start...</div>
+
+        <!-- Step Counter -->
         <p id="counter">Step 0</p>
+
     </div>
 
     <script src="demo.js"></script>
