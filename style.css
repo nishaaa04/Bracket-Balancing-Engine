@@ -1,0 +1,439 @@
+
+/* General Styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3efff;
+    color: #29213d;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+/* Main Container */
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(50, 30, 80, 0.12);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #6842a6;
+    margin-bottom: 10px;
+}
+
+.container > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #d8c9f2;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #8055c7;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #7650b5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #59358f;
+}
+
+/* Result */
+#result {
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Simulation Section */
+.steps-section h2 {
+    color: #6842a6;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th {
+    background: #7650b5;
+    color: white;
+    padding: 13px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5def1;
+}
+
+tr:hover td {
+    background: #f7f3ff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 12px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 9px 4px;
+    }
+}
+
+
+/* Better Simulation Table */
+.steps-section {
+    margin-top: 30px;
+    overflow-x: auto;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #eee6ff;
+}
+
+td:nth-child(3) {
+    font-family: monospace;
+    font-weight: bold;
+    color: #6842a6;
+}
+
+td:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Result Animation */
+#result {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Input Button Effect */
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* PDA Simulation Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0 12px;
+}
+
+.controls button {
+    margin-top: 0;
+    min-width: 105px;
+    padding: 12px 18px;
+}
+
+.controls button:disabled {
+    background-color: #7650b5;
+    color: white;
+    cursor: pointer;
+    opacity: 1;
+}
+
+#stepCounter {
+    text-align: center;
+    color: #6842a6;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 500px) {
+    .controls {
+        gap: 8px;
+    }
+
+    .controls button {
+        min-width: 90px;
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+.controls button:disabled:hover {
+    background-color: #59358f !important;
+    opacity: 1;
+}
+
+
+/* Live PDA Stack Visualization */
+.stack-section {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.stack-section h2 {
+    color: #6842a6;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.stack-note {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.stack-visualization {
+    min-height: 170px;
+    padding: 20px;
+    background: #f7f3ff;
+    border: 2px dashed #c9b5e8;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+}
+
+.stack-block {
+    width: 100px;
+    padding: 10px;
+    text-align: center;
+    background: #7650b5;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 7px;
+    box-shadow: 0 3px 7px rgba(50, 30, 80, 0.2);
+}
+
+.empty-stack {
+    color: #999;
+    font-style: italic;
+    margin: auto;
+}
+
+#stackStatus {
+    margin-top: 15px;
+    text-align: center;
+    color: #6842a6;
+    font-weight: bold;
+}
+
+
+
+/* Animated PDA Feature Panel */
+.animation-feature {
+    margin-top: 45px;
+    padding: 30px 20px;
+    text-align: center;
+    background: #f7f1ff;
+    border: 2px solid #d8c2f5;
+    border-radius: 15px;
+}
+
+.animation-feature .feature-icon {
+    font-size: 35px;
+}
+
+.animation-feature h2 {
+    color: #6842a6;
+    margin: 12px 0;
+}
+
+.animation-feature p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.animation-feature a {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #7650b5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.animation-feature a:hover {
+    background: #59358f;
+    box-shadow: 0 0 12px #b995e8;
+}
+
+#ignoreIndicator {
+    display: inline-block;
+    color: #b98aff;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow: 0 0 8px #a855f7;
+}
+
+/* Soft colours for Live PDA Stack */
+.stack-block {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Soft lavender */
+.stack-block.bracket-color {
+    background-color: #f5b6d2;
+    color: #54243b;
+}
+
+/* Soft blue */
+.stack-block.closing-color {
+    background-color: #a9d5ef;
+    color: #18364a;
+}
+
+/* Live PDA operation colours */
+
+/* POP animation */
+.stack-block.pop-highlight {
+    background-color: #a9d5ef !important;
+    color: #18364a !important;
+    border: 2px solid #72b9e5;
+}
+
+/* IGNORE character */
+.stack-block.ignore-highlight {
+    background-color: #bce8ce !important;
+    color: #214b35 !important;
+    border: 2px solid #82cda0;
+}
+
+/* Smooth transitions */
+.stack-block {
+    transition: all 0.3s ease;
+}
+
+/* Live PDA operation indicators */
+
+#stackStatus.ignore-highlight {
+    color: #39875b;
+    background-color: #e1f5e8;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#stackVisualization.pop-highlight .stack-block {
+    background-color: #a9d5ef;
+    color: #18364a;
+}
+
+/* Live PDA operation highlights */
+
+#stackStatus {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* PUSH - Pink */
+#stackStatus.push-highlight {
+    background-color: #fce0eb;
+    color: #9a4169;
+}
+
+/* POP - Blue */
+#stackStatus.pop-highlight {
+    background-color: #dceefa;
+    color: #286087;
+}
+
+/* IGNORE - Green */
+#stackStatus.ignore-highlight {
+    background-color: #e1f5e8;
+    color: #39875b;
+}
+
+/* MISMATCH - Red */
+#stackStatus.mismatch-highlight {
+    background-color: #ffe5e5;
+    color: #c62828;
+}
+
+/* Blue glow when POP operation occurs */
+#stackVisualization.pop-highlight {
+    background-color: #e3f2fd;
+    border: 2px solid #64b5f6;
+    box-shadow: 0 0 12px #64b5f6;
+}
+
+/* Blue blinking animation for the popped bracket */
+.stack-block.pop-blink {
+    background-color: #2686e8;
+    color: white;
+    border: 2px solid #9dd3ff;
+    box-shadow: 0 0 12px #2686e8, 0 0 25px #2686e8;
+    animation: popBlink 1s ease forwards;
+}
+
+@keyframes popBlink {
+    0%, 30%, 60% {
+        opacity: 1;
+        filter: brightness(1.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-12px);
+        filter: brightness(1);
+    }
+}

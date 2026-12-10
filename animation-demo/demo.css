@@ -1,0 +1,246 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #100d1c;
+    color: white;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    color: #d9baff;
+    text-shadow: 0 0 12px #a855f7;
+}
+
+.container > p {
+    color: #b9a9d5;
+}
+
+.input-section {
+    margin: 30px 0;
+}
+
+input {
+    width: 65%;
+    padding: 13px;
+    border: 1px solid #9b65e8;
+    border-radius: 8px;
+    background: #211832;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 17px;
+    margin: 5px;
+    border: 1px solid #b98aff;
+    border-radius: 8px;
+    background: #7135b5;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #974fe5;
+    box-shadow: 0 0 14px #a855f7;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.character-display {
+    margin: 25px;
+    font-size: 19px;
+    color: #d8c4ff;
+}
+
+#currentChar {
+    display: inline-block;
+    min-width: 35px;
+    color: #fff;
+    font-size: 25px;
+    font-weight: bold;
+    text-shadow: 0 0 12px #c084fc;
+}
+
+.stack-panel {
+    max-width: 450px;
+    min-height: 300px;
+    margin: 25px auto;
+    padding: 20px;
+    border: 1px solid #7042a5;
+    border-radius: 15px;
+    background: #1b1429;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.15);
+}
+
+.stack-panel h2 {
+    color: #d8b4fe;
+}
+
+#stackArea {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 9px;
+    padding: 15px;
+}
+
+.empty {
+    margin: auto;
+    color: #9385a8;
+    font-style: italic;
+}
+
+.stack-light {
+    width: 90px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d8b4fe;
+    border-radius: 9px;
+    background: #853bd0;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    box-shadow:
+        0 0 7px #a855f7,
+        0 0 18px #9333ea,
+        inset 0 0 10px rgba(255,255,255,0.2);
+}
+
+#operation {
+    min-height: 30px;
+    margin: 20px;
+    color: #d8b4fe;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.controls {
+    margin-top: 20px;
+}
+
+#counter {
+    color: #bda4df;
+    font-weight: bold;
+}
+
+@keyframes pushLight {
+    from {
+        opacity: 0;
+        transform: translateY(-65px) scale(0.5);
+        filter: brightness(2);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes popLight {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-65px) scale(0.5);
+        filter: brightness(2);
+    }
+}
+
+.push-animation {
+    animation: pushLight 0.45s ease-out;
+}
+
+.pop-animation {
+    animation: popLight 0.45s ease-in forwards;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .stack-panel {
+        width: 100%;
+    }
+}
+
+
+/* Operation-specific animation colors */
+
+.stack-light.push-animation {
+    background: #16a36a;
+    border-color: #7dffc1;
+    box-shadow: 0 0 10px #16a36a, 0 0 25px #16a36a;
+}
+
+.stack-light.pop-animation {
+    background: #2686e8;
+    border-color: #9dd3ff;
+    box-shadow: 0 0 10px #2686e8, 0 0 25px #2686e8;
+}
+
+.stack-light.ignore-animation {
+    background: #8b55d9;
+    border-color: #d5baff;
+    box-shadow: 0 0 10px #8b55d9;
+}
+
+.stack-light.mismatch-animation {
+    background: #d9364f;
+    border-color: #ff9aaa;
+    box-shadow: 0 0 12px #ff334f, 0 0 28px #ff334f;
+}
+
+.stack-light.accepted-animation {
+    background: #d69a20;
+    border-color: #ffe19a;
+    box-shadow: 0 0 12px #d69a20, 0 0 25px #d69a20;
+}
+
+
+/* Highlight ignored characters */
+#currentChar.ignore-character {
+    color: #ffb02e;
+    text-shadow: 0 0 8px #ff8c00, 0 0 18px #ff8c00;
+}
+
+#ignoreIndicator {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #713900;
+    border: 1px solid #ffad33;
+    color: #ffd08a !important;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 0 0 7px #ff9900;
+}
