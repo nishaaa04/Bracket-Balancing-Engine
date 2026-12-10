@@ -7,6 +7,7 @@
     <title>Bracket Balancing Engine</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="container">
@@ -14,8 +15,11 @@
         <h1>Bracket Balancing Engine</h1>
         <p>Pushdown Automaton (PDA) Simulation</p>
 
+        <!-- Expression Input -->
         <div class="input-section">
+
             <label for="expression">Enter an Expression</label>
+
             <input
                 type="text"
                 id="expression"
@@ -23,88 +27,108 @@
             >
 
             <button id="checkBtn">Check Expression</button>
+
         </div>
 
+        <!-- Result -->
         <div id="result"></div>
-        <!-- Simulation Controls -->
 
-<!-- PDA Simulation Controls -->
-<div class="controls">
+        <!-- PDA Simulation Controls -->
+        <div class="controls">
 
-    <button id="prevBtn" disabled>
-        ⏮ Previous
-    </button>
+            <button id="prevBtn" disabled>
+                ⏮ Previous
+            </button>
 
-    <button id="nextBtn">
-        Next ⏭
-    </button>
+            <button id="nextBtn">
+                Next ⏭
+            </button>
 
-    <button id="autoBtn">
-        ▶ Autoplay
-    </button>
+            <button id="autoBtn">
+                ▶ Autoplay
+            </button>
 
-    <button id="resetBtn">
-        ↻ Reset
-    </button>
+            <button id="resetBtn">
+                ↻ Reset
+            </button>
 
-</div>
+        </div>
 
-<p id="stepCounter">Step 0</p>
+        <!-- Step Counter -->
+        <p id="stepCounter">Step 0</p>
 
-<!-- Live Stack Visualization -->
-<div class="stack-section">
-    <h2>Live PDA Stack Visualization</h2>
+        <!-- PDA Visualization and Simulation Table -->
+        <div class="simulation-layout">
 
-    <p class="stack-note">
-        Watch how the stack changes during each operation.
-    </p>
+            <!-- Live Stack Visualization -->
+            <div class="stack-section">
 
-    <div id="stackVisualization" class="stack-visualization">
-        <span class="empty-stack">Stack is empty</span>
+                <h2>Live PDA Stack Visualization</h2>
+
+                <p class="stack-note">
+                    Watch how the stack changes during each operation.
+                </p>
+
+                <div id="stackVisualization" class="stack-visualization">
+
+                    <span class="empty-stack">
+                        Stack is empty
+                    </span>
+
+                </div>
+
+                <p id="stackStatus">
+                    Click Next to begin the simulation.
+                </p>
+
+            </div>
+
+            <!-- Step-by-Step Simulation Table -->
+            <div class="steps-section">
+
+                <h2>Step-by-Step Stack Simulation</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Character</th>
+                            <th>Stack</th>
+                            <th>Operation</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stepsTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <p id="stackStatus">Click Next to begin the simulation.</p>
-</div>
+    <!-- Animated PDA Feature -->
+    <div class="animation-feature">
 
+        <div class="feature-icon">✨</div>
 
+        <h2>Explore Animated PDA</h2>
 
-        <div class="steps-section">
-            <h2>Step-by-Step Stack Simulation</h2>
+        <p>
+            Experience PUSH and POP operations
+            through glowing character animations!
+        </p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Step</th>
-                        <th>Character</th>
-                        <th>Stack</th>
-                        <th>Operation</th>
-                    </tr>
-                </thead>
-
-                <tbody id="stepsTable">
-                </tbody>
-            </table>
-        </div>
-
-
-</div>
-<!-- Animated PDA Feature -->
-<div class="animation-feature">
-    <div class="feature-icon">✨</div>
-
-    <h2>Explore Animated PDA</h2>
-
-    <p>
-        Experience PUSH and POP operations
-        through glowing character animations!
-    </p>
-
-    <a href="animation-demo/demo.html">
-        ✨ Open Animation Simulator →
-    </a>
+        <a href="animation-demo/demo.html">
+            ✨ Open Animation Simulator →
+        </a>
 
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>

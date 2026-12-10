@@ -244,3 +244,19 @@ button:disabled {
     font-weight: bold;
     text-shadow: 0 0 7px #ff9900;
 }
+
+/* Highlight Start Simulation button */
+#startBtn {
+    background: linear-gradient(135deg, #7b2ff7, #5121b8);
+    color: white;
+    border: 2px solid #a77bff;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(123, 47, 247, 0.4);
+    transition: all 0.3s ease;
+}
+
+#startBtn:hover {
+    background: linear-gradient(135deg, #6120d5, #3d1599);
+    box-shadow: 0 0 18px rgba(123, 47, 247, 0.7);
+    transform: translateY(-2px);
+}
